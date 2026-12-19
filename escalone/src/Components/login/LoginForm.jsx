@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { ApiHelpers } from "../utils/apiHelpers";
+import { useLoginAuth } from '../hooks/useLoginAuth';
 import { useGoogleAuth } from '../hooks/useGoogleAuth';
 import { GoogleLogin } from '@react-oauth/google';
 
@@ -12,14 +13,16 @@ import { GoogleLogin } from '@react-oauth/google';
 const LoginForm = () => {
 
     const [email, setEmail]=useState("")
-    const [password, setPassword]=useState("")    
-    //const [loading, setLoading]=useState(false)
+    const [password, setPassword]=useState("")        
     const navigate = useNavigate();    
-    const url = import.meta.env.VITE_API_URL
+    //const url = import.meta.env.VITE_API_URL
 
-    const { handleGoogleSuccess , loading } = useGoogleAuth();
+    const { handleGoogleSuccess, loading: googleLoading } = useGoogleAuth();
+    const { handleSubmit, loading: authLoading } = useLoginAuth();
 
-    const handleSubmit=async(e)=>{            
+    const loading = googleLoading || authLoading
+
+    /*const handleSubmit=async(e)=>{            
         e.preventDefault();
         setLoading(true);
         try {            
@@ -54,7 +57,7 @@ const LoginForm = () => {
         }finally{
           setLoading(false)
         }
-    }  
+    } */ 
 
 
 
@@ -114,7 +117,7 @@ const LoginForm = () => {
         </div>        
         <div className="row pt-2">
           <div className="col-12 w-50 mx-auto">            
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={(e)=>handleSubmit(e, email, password)}>
               <div className="mb-3">
                 <label htmlFor="emailInput" className="form-label">
                   Correo Electrónico

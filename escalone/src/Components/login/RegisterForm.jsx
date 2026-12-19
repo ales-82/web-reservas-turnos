@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { Link } from "react-router-dom"
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useRegisterAuth } from '../hooks/useRegisterAuth';
 import { useGoogleAuth } from '../hooks/useGoogleAuth';
 import { ApiHelpers } from "../utils/apiHelpers";
 import { GoogleLogin } from "@react-oauth/google";
@@ -17,9 +18,13 @@ const RegisterForm = () => {
     const navigate = useNavigate();
     const url = import.meta.env.VITE_API_URL
 
-    const { handleGoogleSuccess, loading } = useGoogleAuth();
+    const { handleGoogleSuccess, loading: googleLoading } = useGoogleAuth();
+    const { handleSubmitRegister, loading: authLoading } = useRegisterAuth();
 
-    const handleSubmit=async(e)=>{            
+    const loading = googleLoading || authLoading
+
+
+    /*const handleSubmit=async(e)=>{            
         e.preventDefault();
         setLoading(true);
         try {            
@@ -49,7 +54,7 @@ const RegisterForm = () => {
       }
       const respuesta = await ApiHelpers(registerRes)       
       toast.error(respuesta);              
-    }
+    }*/
 
     /*const handleGoogleSuccess = async(credentialsResponse) => {
         setLoading(true)
@@ -105,7 +110,7 @@ const RegisterForm = () => {
                  
                 <div className="row pt-2">
                     <div className="col-12 w-50 mx-auto">
-                        <form onSubmit={handleSubmit}>
+                        <form onSubmit={(e)=>handleSubmitRegister(e, usuario, email, password)}>
                             <div className="mb-3">
                                 <label htmlFor="usuarioInput" className="form-label">
                                     Usuario nombre
