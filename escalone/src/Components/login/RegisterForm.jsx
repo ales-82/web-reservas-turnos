@@ -21,74 +21,7 @@ const RegisterForm = () => {
     const { handleGoogleSuccess, loading: googleLoading } = useGoogleAuth();
     const { handleSubmitRegister, loading: authLoading } = useRegisterAuth();
 
-    const loading = googleLoading || authLoading
-
-
-    /*const handleSubmit=async(e)=>{            
-        e.preventDefault();
-        setLoading(true);
-        try {            
-            await register(url, usuario, email, password)
-        } catch (error) {                
-            console.log(error)        
-            toast.error("Tuvimos problemas con el servidor, intente más tarde")                        
-        }finally{
-            setLoading(false)
-        }
-    }
-
-    const register=async(endpoint, nickname, mail, clave)=>{
-      const registerRes = await fetch(`${endpoint}/api/register`,{
-        method:"POST",
-        headers:{"Content-Type":"application/json", Accept: "application/json"},
-        body:JSON.stringify({nombre_usuario:nickname, email:mail, password:clave})
-      })
-      if(registerRes.ok){
-        const registerData=await registerRes.json()   
-        //setMensaje(registerData.message)        
-        //sessionStorage.setItem("usuario", JSON.stringify(registerData.user));
-        toast.success(registerData.message, {
-          onClose: () => navigate("/auth/iniciar-sesion"),
-        });
-        return        
-      }
-      const respuesta = await ApiHelpers(registerRes)       
-      toast.error(respuesta);              
-    }*/
-
-    /*const handleGoogleSuccess = async(credentialsResponse) => {
-        setLoading(true)
-        try{
-            const response = await fetch(`${url}/api/login-google`,{
-                method:'POST',
-                headers:{
-                    'Content-Type':'application/json',
-                    Accept:"application/json",
-                },
-                credentials:'include',
-                body:JSON.stringify({token: credentialsResponse.credential}),
-            });
-            console.log(response)
-
-            if(response.ok){
-                const data = await response.json();
-                console.log(data);
-
-                sessionStorage.setItem('usuario', JSON.stringify(data.user));
-                toast.success(data.message,{
-                    onClose: () => navigate("/"),
-                })
-                return
-            }
-            const respuesta = await ApiHelpers(response)
-            toast.error(respuesta)
-        }catch(error){
-            console.log('Error de conexion: ', error)
-            toast.error("El servidor no esta disponible. Porfavor intente más tarde")
-        }finally{
-            setLoading(false)
-        }
-    }*/
+    const loading = googleLoading || authLoading   
 
     return (
         <div className="bg-custom-main my-4 pt-3 pb-4 min-vh-60 d-flex flex-column border justify-content-center">
