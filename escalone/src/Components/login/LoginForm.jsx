@@ -14,8 +14,7 @@ const LoginForm = () => {
 
     const [email, setEmail]=useState("")
     const [password, setPassword]=useState("")        
-    const navigate = useNavigate();    
-    //const url = import.meta.env.VITE_API_URL
+    const navigate = useNavigate();       
 
     const { handleGoogleSuccess, loading: googleLoading } = useGoogleAuth();
     const { handleSubmit, loading: authLoading } = useLoginAuth();
