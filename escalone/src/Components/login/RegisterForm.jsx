@@ -11,10 +11,7 @@ import { GoogleLogin } from "@react-oauth/google";
 const RegisterForm = () => {
     const [usuario, setUsuario] = useState("")
     const [email, setEmail]=useState("")
-    const [password, setPassword]=useState("")
-    //const [mensaje, setMensaje]=useState("")
-    //const [loading, setLoading]=useState(false)
-
+    const [password, setPassword]=useState("")    
     const navigate = useNavigate();
     const url = import.meta.env.VITE_API_URL
 
