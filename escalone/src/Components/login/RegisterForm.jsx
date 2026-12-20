@@ -11,14 +11,15 @@ import { GoogleLogin } from "@react-oauth/google";
 const RegisterForm = () => {
     const [usuario, setUsuario] = useState("")
     const [email, setEmail]=useState("")
-    const [password, setPassword]=useState("")    
+    const [password, setPassword]=useState("")
     const navigate = useNavigate();
     const url = import.meta.env.VITE_API_URL
 
     const { handleGoogleSuccess, loading: googleLoading } = useGoogleAuth();
     const { handleSubmitRegister, loading: authLoading } = useRegisterAuth();
 
-    const loading = googleLoading || authLoading   
+    const loading = googleLoading || authLoading
+
 
     return (
         <div className="bg-custom-main my-4 pt-3 pb-4 min-vh-60 d-flex flex-column border justify-content-center">

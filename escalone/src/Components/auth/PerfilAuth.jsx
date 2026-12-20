@@ -2,10 +2,12 @@ import React, {useState, useEffect} from "react";
 import { formatPhoneNumber } from "../utils/formatPhoneNumber";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { ApiHelpers } from "../utils/apiHelpers";
 
 const PerfilAuth = () => {
 
   const URL_API = import.meta.env.VITE_API_URL
+  const [loading, setLoading] = useState(false)
 	const [isEditing, setIsEditing] = useState(false);
   const [totalReservas, setTotalReservas] = useState(0)
   const [totalImpresiones, setTotalImpresiones] = useState(0)
@@ -46,6 +48,7 @@ const PerfilAuth = () => {
       }
     }
     obtenerTotalReservas();
+    obtenerTotalImpresiones();
   }, [])
 
   const obtenerTotalReservas = async()=>{
@@ -111,15 +114,16 @@ const PerfilAuth = () => {
   const handleImageChange = (e) => {
 	  const file = e.target.files[0];
 	    if (file) {
+        setSelectedFile(file)
 	      setAvatar(URL.createObjectURL(file));
 	    }
 	};
 
-  const handleSave = async () => {    
+  const handleSave = async (e) => {
+    e.preventDefault()
+    setLoading(true)
     try{
       const bodyData = new FormData();
-      alert("funciona")
-
 
       bodyData.append("nombre_usuario", formData.nombre);
       bodyData.append("apellido", formData.apellido || "");
@@ -132,19 +136,16 @@ const PerfilAuth = () => {
 
       const resp = await fetch(`${URL_API}/api/update-profile`,{
         method:"POST",
-        headers:{
-          "Content-Type":"application/json",
+        headers:{          
           Accept: "application/json",          
         },
         credentials:'include',
         body:bodyData,
       })
 
-      const result = await resp.json();
-      //console.log(result.user?.imagen_perfil)
-      //return;
-
       if(resp.ok){
+        const result = await resp.json();      
+        console.log(result)
         const usuarioStorage = JSON.parse(sessionStorage.getItem("usuario") || {});
         const usuarioActualizado = {
           ...usuarioStorage,
@@ -155,27 +156,37 @@ const PerfilAuth = () => {
           imagen_perfil:result.user?.imagen_perfil || avatar,
         }
 
-        console.log(usuarioActualizado)
-
-       /* sessionStorage.setItem("usuario",JSON.stringify(usuarioActualizado));
+        sessionStorage.setItem("usuario", JSON.stringify(usuarioActualizado))
+        window.dispatchEvent(new Event("usuarioActualizado"))
 
         if(result.user?.imagen_perfil){
-          setAvatar(result.user.imagen_perfil);
+          setAvatar(result.user.imagen_perfil)
         }
-        setSelectedFile(null);
-        setIsEditing(false);
-        toast.success()*/
+
+        setSelectedFile(null)
+        setIsEditing(false)
+
+        toast.success(result.message)        
+      }else{
+        const respuesta = await ApiHelpers(resp)
+        toast.error(respuesta)
       }
 
     }catch(error){
+      if(error instanceof TypeError){
+        toast.error("El servidor no esta disponible. Por favor intente más tarde")
+        return
+      }
 
+      toast.error(error.message || error.error)
     }finally{
-
+      setLoading(false)
     }
   }
 
 	return(
 		<div className="container py-5 flex-grow-1">
+      {loading ? <div className='text-center enviando'>Actualizando</div> : ""}
       <div className="card shadow-sm border-0 rounded-4 p-4 bg-white">
         <div className="row align-items-center">
           
@@ -329,7 +340,7 @@ const PerfilAuth = () => {
                 </div>
                 <div className="col-4">
                   <span className="text-muted small d-block">Impresiones</span>
-                  <span className="fw-bold fs-4" style={{ color: "#003b6d" }}>5</span>
+                  <span className="fw-bold fs-4" style={{ color: "#003b6d" }}>{totalImpresiones}</span>
                 </div>
                 {/*<div className="col-4">
                   <span className="text-muted small d-block">Estado</span>

@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import { useCleanStorage } from "../hooks/useCleanStorage";
@@ -6,13 +7,22 @@ import { useLogout } from "../hooks/useLogout";
 const Header = () => {
     const navigate = useNavigate();
     const currentPath = window.location.pathname
-    const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+    const [usuario, setUsuario] = useState(()=>JSON.parse(sessionStorage.getItem('usuario')))
+    //const usuario = JSON.parse(sessionStorage.getItem('usuario'));
     console.log(usuario)
 
     const { logout } = useLogout()   
 
     // Ejecuta la limpieza de storage    
     useCleanStorage(currentPath)    
+
+    useEffect(()=>{
+        const actualizarUsuario = () =>{
+            setUsuario(JSON.parse(sessionStorage.getItem('usuario')))
+        }
+        window.addEventListener("usuarioActualizado", actualizarUsuario)
+        return ()=> window.removeEventListener("usuarioActualizado", actualizarUsuario)
+    },[])
 
     const perfilCarnet = "../images/carnet-m.png"
 
@@ -90,7 +100,7 @@ const Header = () => {
                             <div className="ms-lg-3 mt-2 mt-lg-0">
                                 <img 
                                     className="rounded-circle border border-2 border-white"
-                                    src={usuario.image_perfil || perfilCarnet } 
+                                    src={usuario.imagen_perfil || perfilCarnet } 
                                     alt={`Foto de ${usuario.nombre_usuario}`}
                                     style={{
                                         width:"45px",

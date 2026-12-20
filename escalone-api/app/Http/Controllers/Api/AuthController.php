@@ -48,54 +48,7 @@ class AuthController extends Controller
         }catch(\Exception $e){           
           return $this->handleApiError($e, 'Error al registrar usuario');  
         }
-    }
-
-    /*public function login(LoginRequest $request){        
-
-        try{           
-            
-            $request->validated();
-
-            $user = User::where('email',$request->email)->first();
-
-            if(!$user){
-                return response()->json([
-                    'error'=>'No existe usuario registrado'
-                ],401);
-            }
-
-            if($user->activo!='1'){
-                return response()->json([
-                'error' => 'Usuario inactivo, verifique en su casilla de email para validar'
-                ], 403);
-            }
-
-            $credentials = $request->only('email','password');
-
-            if(!$token=JWTAuth::attempt($credentials)){
-                return response()->json([
-                    'error'=>'Las credenciales no son válidas'
-                ],401);
-            }
-
-            return response()->json([
-                'message'=>'Inicio de sesion exitoso',
-                'token'=>$token,
-                'user'=>[
-                    'id'=>$user->id,
-                    'email'=>$user->email,
-                    'nombre_usuario'=>$user->nombre_usuario,
-                    'apellido'=>$user->apellido,
-                    'telefono'=>$user->telefono,
-                    'imagen_perfil'=>$user->imagen_perfil
-
-                ]
-            ]);                               
-        }catch(\Exception $e){
-            \Log::error("Error creado en el registro " . $e->getMessage());
-            return $this->handleApiError($e,"Error al iniciar sesión");
-        }
-    } */
+    }  
 
     public function login(LoginRequest $request)       
     {
@@ -143,7 +96,7 @@ class AuthController extends Controller
                     'nombre_usuario'=> $user->nombre_usuario,
                     'apellido'=> $user->apellido,
                     'telefono'=> $user->telefono,
-                    'imagen_perfil' => $user->image_perfil
+                    'imagen_perfil' => $user->imagen_perfil
                 ]
             ],200)->withCookie($cookie);
 
@@ -320,7 +273,8 @@ class AuthController extends Controller
 
     public function updateProfile(Request $request)
     {
-        try {
+        try {            
+
             $user = auth()->user();
 
             if(!$user)
@@ -330,10 +284,10 @@ class AuthController extends Controller
 
             $request->validate([
                 'nombre_usuario'=>'sometimes|required|string|max:60',
-                'apellido'=>'nullable|string|max:60',
+                'apellido'=>'required|string|max:60',
                 'telefono'=>'nullable|string|max:20',
                 'imagen_perfil'=>'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',                
-            ]);
+            ]);            
 
             if($request->filled('nombre_usuario'))
             {
@@ -350,6 +304,13 @@ class AuthController extends Controller
                 $file->move(public_path('images'),$filename);
                 $user->imagen_perfil = url('images/' . $filename);
             }
+
+            /*\Log::info('updateProfile', [
+                'user_id' => $user?->id,
+                'has_file' => $request->hasFile('imagen_perfil'),
+                'files' => array_keys($request->allFiles()),
+                'img' => $user?->imagen_perfil,
+            ]);*/
 
             $user->save();
 

@@ -20,7 +20,7 @@ class JwtProtector extends BaseMiddleware
     {
         try {
             $rawToken = $request->bearerToken() ?? $request->cookie('token');
-            \Log::info('Cookie token en request:', ['token' => $request->cookie('token')]);
+            //\Log::info('Cookie token en request:', ['token' => $request->cookie('token')]);
              // VALIDACIÓN MANUAL ANTES DE TYMON
             //if (!$rawToken || $rawToken === 'null' || $rawToken === 'undefined') {
             if (!$rawToken) {
