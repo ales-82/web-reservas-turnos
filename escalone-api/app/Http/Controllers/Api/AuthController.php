@@ -21,6 +21,7 @@ use Carbon\Carbon;
 use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;
 use Illuminate\Support\Facades\Http;
+use App\Http\Requests\UpdateProfileRequest;
 
 class AuthController extends Controller
 {
@@ -271,7 +272,7 @@ class AuthController extends Controller
         return "Hola {$nombre}, se le ha enviado un link, presiona en: <a href='{$link}'>Link</a>";
     }
 
-    public function updateProfile(Request $request)
+    public function updateProfile(UpdateProfileRequest $request)
     {
         try {            
 
@@ -282,12 +283,14 @@ class AuthController extends Controller
                 return response()->json(['error'=>'Usuario no autenticado'],401);
             }
 
-            $request->validate([
+            $validated = $request->validated(); 
+
+            /*$request->validate([
                 'nombre_usuario'=>'sometimes|required|string|max:60',
                 'apellido'=>'required|string|max:60',
                 'telefono'=>'nullable|string|max:20',
                 'imagen_perfil'=>'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',                
-            ]);            
+            ]);*/            
 
             if($request->filled('nombre_usuario'))
             {
