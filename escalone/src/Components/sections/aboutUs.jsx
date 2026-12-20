@@ -15,24 +15,24 @@ const AboutUs = () => {
                     <section className="col-lg-5 col-md-12 d-flex profiles justify-content-lg-end justify-content-center">
                         <article>
                             <img
-                                src="images/Pablo.jpeg"
-                                alt="Pablo Novillo"
+                                src="images/perfil1.png"
+                                alt="Fernando Hill"
                                 className="profiles_carnet object-fit-cover rounded"
                             />
                             <h5>
-                                Pablo Novillo
+                                Fernando Hill
                                 <br />
                                 Programador
                             </h5>
                         </article>
                         <article>
                             <img
-                                src="images/Sabrina.jpeg"
-                                alt="Sabrina Gigena"
+                                src="images/perfil2.png"
+                                alt="Camila Taylor"
                                 className="profiles_carnet object-fit-cover rounded"
                             />
                             <h5>
-                                Sabrina Gigena
+                                Camila Taylor
                                 <br />
                                 Arquitecta
                             </h5>

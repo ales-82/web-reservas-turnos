@@ -16,7 +16,7 @@ export const ApiHelpers = async (response) => {
             return data.error || "Ocurrió un error inesperado";
         }           
     } catch (error) {        
-        console.log(error)
+        //console.log(error)
         return error
     }
 }

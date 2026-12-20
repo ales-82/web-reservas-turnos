@@ -18,14 +18,11 @@ export const useLogout = () => {
 
         const data = await res.json();
 
-        sessionStorage.removeItem('usuario');
-        //sessionStorage.removeItem('token');
+        sessionStorage.removeItem('usuario');        
+        window.dispatchEvent(new Event("usuarioActualizado"))
         toast.info(data.message, {
-            onClose: () => navigate("/"),
-        });
-        /*toast.info("¡Hasta luego! Sesión finalizada.", {
-            onClose: () => navigate("/"),
-        });*/
+            onClose: () => navigate("/",{replace: true}),
+        });        
     };
 
     return { logout };
